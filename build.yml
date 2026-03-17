@@ -1,0 +1,78 @@
+# 數字速讀訓練 APK 自動編譯指南
+
+## 你需要準備的東西
+- GitHub 帳號（免費）：https://github.com
+- 就這樣，不需要安裝任何軟體 ✅
+
+---
+
+## 步驟一：建立 GitHub Repository
+
+1. 登入 GitHub，點右上角 **+** → **New repository**
+2. Repository name 填：`number-speed-read`
+3. 選 **Public**（免費方案才能用 Actions）
+4. 點 **Create repository**
+
+---
+
+## 步驟二：上傳這個資料夾的檔案
+
+方法：直接在 GitHub 網頁上傳
+
+1. 進入你剛建立的 repository
+2. 點 **uploading an existing file**（或 Add file → Upload files）
+3. **把整個資料夾的所有檔案與資料夾拖進去**（注意要保持目錄結構）：
+   ```
+   .github/
+     workflows/
+       build.yml
+   src/
+     index.html
+   capacitor.config.js
+   package.json
+   ```
+4. 點 **Commit changes**
+
+> ⚠️ 注意：`.github` 資料夾開頭有個點，Windows 上要確認有上傳到。
+
+---
+
+## 步驟三：等待自動編譯（約 5～8 分鐘）
+
+1. 上傳完成後，點上方 **Actions** 頁籤
+2. 你會看到一個正在跑的工作流程「Build APK」
+3. 等到左邊出現 ✅ 綠色勾勾表示完成
+
+---
+
+## 步驟四：下載 APK
+
+1. 點進剛完成的 workflow
+2. 滾到最下面 **Artifacts** 區塊
+3. 點 **數字速讀-debug.apk** 下載
+4. 解壓縮 zip，裡面就是 `app-debug.apk`
+
+---
+
+## 步驟五：安裝到手機
+
+1. 把 APK 傳到 Android 手機（用 Line、Email、USB 都可以）
+2. 手機開啟 APK 前需要先允許「安裝未知來源應用程式」：
+   - 設定 → 安全性 → 安裝未知來源（各廠牌位置略有不同）
+3. 點 APK 安裝，完成 🎉
+
+---
+
+## 常見問題
+
+**Q：Actions 沒有跑起來？**
+A：確認 repository 是 Public，並且 `.github/workflows/build.yml` 路徑正確。
+
+**Q：Build 失敗出現紅色 ✕？**
+A：點進去看 log，通常是檔案路徑問題。確認 `src/index.html` 有上傳。
+
+**Q：想重新編譯？**
+A：Actions → Build APK → Run workflow（右上角）可以手動觸發。
+
+**Q：APK 保存多久？**
+A：30 天。之後可以重新觸發 workflow 再次產生。
